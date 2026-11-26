@@ -1,0 +1,7 @@
+# Personal settings (People names)
+config.toml
+
+.venv/
+__pycache__/
+*.log
+.DS_Store

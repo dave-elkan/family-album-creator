@@ -1,0 +1,91 @@
+# Settings for update_family_album.py.
+# Copy this file to config.toml and change it. config.toml is not committed.
+# Only album_name and people are required; anything left out uses the value
+# shown here.
+
+# Name of the album to create and keep in sync. Changing it later creates a
+# new album and leaves the old one in Photos.
+album_name = "Family photos"
+
+# ---------------------------------------------------------------------------
+# People. Names must match the People names in Photos; run with --doctor to
+# list them. A first name also works if only one person has it, but full
+# names are safer.
+# ---------------------------------------------------------------------------
+
+# Every family photo has at least one of these people.
+people = [
+  "Alex Example",
+  "Sam Example",
+]
+
+# These people may also appear, but only in a photo with someone from
+# `people`. A photo with any other named person is left out. Faces without a
+# name are ignored.
+also_allowed = [
+  "Jo Example",
+]
+
+# ---------------------------------------------------------------------------
+# Which photos
+# ---------------------------------------------------------------------------
+
+# Only photos taken in the last this many years.
+years = 4
+
+include_videos = false
+
+# Only photos that Photos picks for each event's curated summary (the set the
+# Days view shows when it hides near-duplicates).
+curated_set_only = true
+
+# Photos' overall aesthetic score for each photo, 0 to 1. Phone photos rarely
+# score above 0.8; about half score above 0.5.
+family_min_overall_score = 0.6
+
+# ---------------------------------------------------------------------------
+# Outdoor photos with nobody in them, added alongside the family photos.
+# Uses the labels Photos gives each photo (beach, sky, food and so on).
+# ---------------------------------------------------------------------------
+
+outdoor_enabled = true
+outdoor_min_overall_score = 0.6
+
+# Photos with any of these labels are left out.
+outdoor_exclude_labels = ["food", "dish", "meal", "people", "document", "text"]
+
+# Photos with a vehicle label are left out unless they also have a scenery
+# label, so a boat on a lake stays but a photo of a parked car doesn't.
+outdoor_vehicle_labels = [
+  "vehicle", "car", "machine", "watercraft", "boat", "ship",
+  "motorcycle", "bicycle", "truck", "bus", "train", "aircraft",
+]
+outdoor_scenery_labels = [
+  "landscape", "horizon", "hill", "mountain", "mountain range", "cliff",
+  "sea", "ocean", "shore", "beach", "coast", "lake", "river", "waterfall",
+  "forest", "desert", "wilderness", "skyline", "sunset", "sunrise",
+]
+
+# ---------------------------------------------------------------------------
+# Cutting down repeats. "Best" means the highest overall aesthetic score.
+# Set either to 0 to turn it off.
+# ---------------------------------------------------------------------------
+
+# Photos taken within this many seconds of each other (bursts, retakes of a
+# group shot) count as one, and only the best is kept.
+same_moment_seconds = 10
+
+# Each Photos event (usually a day or part of a day) keeps at most this many.
+max_per_event = 5
+
+# ---------------------------------------------------------------------------
+# Manual control from Photos
+# ---------------------------------------------------------------------------
+
+# Favourites from the same years are always included, whatever the other
+# rules say.
+always_include_favourites = true
+
+# Photos with this keyword are always left out, even favourites. Add it in
+# Photos with Image > Keywords (Cmd-K). Set to "" to turn it off.
+exclude_keyword = "not-in-album"
